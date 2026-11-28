@@ -1,0 +1,12 @@
+AppType: Ec2SystemdApp
+Name: finops-test
+TargetInstanceName: app-swimlane-ec2
+Service: finops-test
+Artifact:
+  key: finops-test.tgz
+  versionedPrefix: builds/dev/
+Runtime:
+  port: 80
+HealthCheck:
+  path: /health
+  expectStatus: 200

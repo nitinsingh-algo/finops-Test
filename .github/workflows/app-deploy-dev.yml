@@ -1,0 +1,31 @@
+name: app-deploy-dev
+
+# In-place app release for dev. Does not reprovision the host.
+on:
+  workflow_dispatch:
+    inputs:
+      app_spec:
+        description: App spec
+        required: true
+        default: definitions/dev/app-swimlane/apps/ec2-app.yml
+        type: string
+      artifact_version:
+        description: Build version. Blank uses latest.
+        required: false
+        type: string
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: nonprod
+    env:
+      AWS_REGION: ${{ vars.AWS_REGION || 'us-east-1' }}
+      SERVICE: finops-test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy onto the running host
+        run: |
+          set -euo pipefail
+          test -f "definitions/dev/app-swimlane/apps/ec2-app.yml"
+          echo "ssm deploy $SERVICE from definitions/dev/app-swimlane/apps/ec2-app.yml in $AWS_REGION"
